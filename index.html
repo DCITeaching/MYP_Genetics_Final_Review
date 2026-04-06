@@ -1,0 +1,2088 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unit 5: Heredity — Assessment Review | DCI MYP Biology</title>
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background: linear-gradient(135deg, #f8f9fa 0%, #e8eef5 100%);
+            color: #1B2A4A;
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        header {
+            background: linear-gradient(135deg, #1B2A4A 0%, #2A5F7F 100%);
+            color: white;
+            padding: 2.5rem 1rem;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(27, 42, 74, 0.2);
+        }
+
+        header h1 {
+            font-family: 'Instrument Serif', serif;
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+        }
+
+        header p {
+            font-size: 1rem;
+            opacity: 0.95;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+
+        .score-summary {
+            background: white;
+            border-left: 5px solid #2A9D8F;
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin-bottom: 2rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 2rem;
+        }
+
+        .score-item {
+            flex: 1;
+            min-width: 150px;
+            text-align: center;
+        }
+
+        .score-label {
+            font-size: 0.9rem;
+            color: #666;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+
+        .score-value {
+            font-family: 'Instrument Serif', serif;
+            font-size: 2rem;
+            color: #2A9D8F;
+            font-weight: 700;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: #e0e0e0;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-top: 1rem;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #2A9D8F 0%, #E9C46A 100%);
+            width: 0%;
+            transition: width 0.4s ease;
+        }
+
+        .tabs {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+            border-bottom: 2px solid #ddd;
+        }
+
+        .tab-button {
+            padding: 1rem 1.5rem;
+            background: none;
+            border: none;
+            border-bottom: 3px solid transparent;
+            cursor: pointer;
+            font-size: 1rem;
+            font-family: 'Outfit', sans-serif;
+            font-weight: 600;
+            color: #666;
+            transition: all 0.3s ease;
+            position: relative;
+            bottom: -2px;
+        }
+
+        .tab-button:hover {
+            color: #2A9D8F;
+        }
+
+        .tab-button.active {
+            color: #2A9D8F;
+            border-bottom-color: #2A9D8F;
+        }
+
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.4s ease;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .question-card {
+            background: white;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+            transition: all 0.3s ease;
+        }
+
+        .question-card:hover {
+            box-shadow: 0 4px 15px rgba(0,0,0,0.12);
+        }
+
+        .question-header {
+            display: flex;
+            gap: 1rem;
+            align-items: flex-start;
+            margin-bottom: 1.5rem;
+        }
+
+        .difficulty {
+            font-size: 0.75rem;
+            font-weight: 700;
+            padding: 0.35rem 0.75rem;
+            border-radius: 20px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .difficulty.level1 {
+            background: #d4f1d4;
+            color: #2d6a2d;
+        }
+
+        .difficulty.level2 {
+            background: #fff3cd;
+            color: #997404;
+        }
+
+        .difficulty.level3 {
+            background: #f8d7da;
+            color: #7d2e2e;
+        }
+
+        .question-number {
+            font-family: 'Instrument Serif', serif;
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #1B2A4A;
+            min-width: 40px;
+        }
+
+        .question-text {
+            font-family: 'Instrument Serif', serif;
+            font-size: 1.2rem;
+            color: #1B2A4A;
+            margin-bottom: 1rem;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .option {
+            padding: 1rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            background: white;
+        }
+
+        .option:hover {
+            border-color: #2A9D8F;
+            background: #f0fffe;
+        }
+
+        .option input[type="radio"] {
+            margin-right: 1rem;
+            cursor: pointer;
+        }
+
+        .option label {
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+        }
+
+        .feedback {
+            margin-top: 1.5rem;
+            padding: 1.5rem;
+            border-radius: 8px;
+            display: none;
+            border-left: 4px solid;
+            animation: slideIn 0.3s ease;
+        }
+
+        .feedback.show {
+            display: block;
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateX(-20px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        .feedback.correct {
+            background: #d4f1d4;
+            border-left-color: #2A9D8F;
+            color: #1B2A4A;
+        }
+
+        .feedback.incorrect {
+            background: #f8d7da;
+            border-left-color: #E76F51;
+            color: #1B2A4A;
+        }
+
+        .feedback-title {
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            font-family: 'Instrument Serif', serif;
+        }
+
+        .punnett-square {
+            margin: 1.5rem 0;
+            padding: 1rem;
+            background: #f8f9fa;
+            border-radius: 8px;
+            display: inline-block;
+        }
+
+        .punnett-table {
+            border-collapse: collapse;
+            margin: 0.5rem 0;
+        }
+
+        .punnett-table td {
+            border: 2px solid #1B2A4A;
+            padding: 0.8rem 1rem;
+            text-align: center;
+            font-weight: 600;
+            min-width: 50px;
+        }
+
+        .punnett-table td.header {
+            background: #2A9D8F;
+            color: white;
+            font-weight: 700;
+        }
+
+        .punnett-table td.gamete {
+            background: #E9C46A;
+            color: #1B2A4A;
+            font-weight: 700;
+        }
+
+        .punnett-table td.offspring {
+            background: white;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        button {
+            padding: 0.8rem 1.5rem;
+            border: none;
+            border-radius: 6px;
+            font-family: 'Outfit', sans-serif;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.95rem;
+        }
+
+        .btn-submit {
+            background: linear-gradient(135deg, #2A9D8F 0%, #1B9F8F 100%);
+            color: white;
+            flex: 1;
+        }
+
+        .btn-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(42, 157, 143, 0.3);
+        }
+
+        .btn-submit:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .btn-try-again {
+            background: #e0e0e0;
+            color: #1B2A4A;
+        }
+
+        .btn-try-again:hover {
+            background: #d0d0d0;
+        }
+
+        .glossary-card {
+            background: white;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .glossary-card:hover {
+            box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+        }
+
+        .glossary-title {
+            font-family: 'Instrument Serif', serif;
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #2A9D8F;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .glossary-content {
+            margin-top: 1rem;
+            display: none;
+            color: #555;
+            line-height: 1.8;
+        }
+
+        .glossary-content.show {
+            display: block;
+        }
+
+        .confetti {
+            position: fixed;
+            pointer-events: none;
+            animation: confettiFall 3s ease-out forwards;
+        }
+
+        @keyframes confettiFall {
+            to {
+                transform: translateY(100vh) rotateZ(720deg);
+                opacity: 0;
+            }
+        }
+
+        .section-score {
+            background: linear-gradient(135deg, #2A9D8F 0%, #1a7a6f 100%);
+            color: white;
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .section-score-value {
+            font-family: 'Instrument Serif', serif;
+            font-size: 2rem;
+            font-weight: 700;
+        }
+
+        .section-score-label {
+            font-size: 0.9rem;
+            opacity: 0.95;
+        }
+
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 1.8rem;
+            }
+
+            .tabs {
+                gap: 0.3rem;
+            }
+
+            .tab-button {
+                padding: 0.8rem 1rem;
+                font-size: 0.9rem;
+            }
+
+            .question-card {
+                padding: 1.5rem;
+            }
+
+            .score-summary {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .button-group {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Unit 5: Heredity</h1>
+        <p>Assessment Review — IB MYP Biology (Grade 9)</p>
+    </header>
+
+    <div class="container">
+        <div class="score-summary">
+            <div class="score-item">
+                <div class="score-label">Overall Progress</div>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+            </div>
+            <div class="score-item">
+                <div class="score-label">Total Score</div>
+                <div class="score-value" id="totalScore">0/0</div>
+            </div>
+            <div class="score-item">
+                <div class="score-label">Completion</div>
+                <div class="score-value" id="percentScore">0%</div>
+            </div>
+        </div>
+
+        <div class="tabs">
+            <button class="tab-button active" onclick="switchTab(0)">Foundations</button>
+            <button class="tab-button" onclick="switchTab(1)">Complex Inheritance</button>
+            <button class="tab-button" onclick="switchTab(2)">Unit Test Review</button>
+            <button class="tab-button" onclick="switchTab(3)">Key Concepts</button>
+        </div>
+
+        <!-- TAB 1: FOUNDATIONS -->
+        <div class="tab-content active" id="tab0">
+            <div class="section-score">
+                <div class="section-score-label">Foundations Section</div>
+                <div class="section-score-value" id="score0">0/7</div>
+            </div>
+
+            <!-- Q1: Genotypes -->
+            <div class="question-card">
+                <div class="question-header">
+                    <div class="question-number">Q1</div>
+                    <div>
+                        <div class="question-text">Classify each genotype as heterozygous (HE) or homozygous (HO):</div>
+                        <span class="difficulty level1">Recall</span>
+                    </div>
+                </div>
+                <div style="margin-left: 50px;">
+                    <p style="margin: 0.5rem 0;"><strong>a) Ww:</strong></p>
+                    <div class="options" id="q1a">
+                        <label class="option"><input type="radio" name="q1a" value="HE"> Heterozygous (HE)</label>
+                        <label class="option"><input type="radio" name="q1a" value="HO"> Homozygous (HO)</label>
+                    </div>
+
+                    <p style="margin: 1rem 0 0.5rem 0;"><strong>b) tt:</strong></p>
+                    <div class="options" id="q1b">
+                        <label class="option"><input type="radio" name="q1b" value="HE"> Heterozygous (HE)</label>
+                        <label class="option"><input type="radio" name="q1b" value="HO"> Homozygous (HO)</label>
+                    </div>
+
+                    <p style="margin: 1rem 0 0.5rem 0;"><strong>c) FF:</strong></p>
+                    <div class="options" id="q1c">
+                        <label class="option"><input type="radio" name="q1c" value="HE"> Heterozygous (HE)</label>
+                        <label class="option"><input type="radio" name="q1c" value="HO"> Homozygous (HO)</label>
+                    </div>
+
+                    <p style="margin: 1rem 0 0.5rem 0;"><strong>d) Gg:</strong></p>
+                    <div class="options" id="q1d">
+                        <label class="option"><input type="radio" name="q1d" value="HE"> Heterozygous (HE)</label>
+                        <label class="option"><input type="radio" name="q1d" value="HO"> Homozygous (HO)</label>
+                    </div>
+                </div>
+
+                <div class="button-group">
+                    <button class="btn-submit" onclick="checkQuestion('q1', {a:'HE', b:'HO', c:'HO', d:'HE'})">Submit Answer</button>
+                </div>
+                <div class="feedback" id="feedback-q1"></div>
+            </div>
+
+            <!-- Q2: Phenotypes from Genotypes -->
+            <div class="question-card">
+                <div class="question-header">
+                    <div class="question-number">Q2</div>
+                    <div>
+                        <div class="question-text">Determine the phenotype given these dominant traits:</div>
+                        <span class="difficulty level1">Recall</span>
+                    </div>
+                </div>
+                <div style="margin-left: 50px;">
+                    <p style="margin: 0.5rem 0;"><strong>a) Purple flowers (P) dominant to white (p). Genotype: Pp</strong></p>
+                    <div class="options" id="q2a">
+                        <label class="option"><input type="radio" name="q2a" value="Purple"> Purple</label>
+                        <label class="option"><input type="radio" name="q2a" value="White"> White</label>
+                    </div>
+
+                    <p style="margin: 1rem 0 0.5rem 0;"><strong>b) Round peas (R) dominant to wrinkled (r). Genotype: rr</strong></p>
+                    <div class="options" id="q2b">
+                        <label class="option"><input type="radio" name="q2b" value="Round"> Round</label>
+                        <label class="option"><input type="radio" name="q2b" value="Wrinkled"> Wrinkled</label>
+                    </div>
+
+                    <p style="margin: 1rem 0 0.5rem 0;"><strong>c) Purple flowers (P) dominant to white (p). Genotype: PP</strong></p>
+                    <div class="options" id="q2c">
+                        <label class="option"><input type="radio" name="q2c" value="Purple"> Purple</label>
+                        <label class="option"><input type="radio" name="q2c" value="White"> White</label>
+                    </div>
+                </div>
+
+                <div class="button-group">
+                    <button class="btn-submit" onclick="checkQuestion('q2', {a:'Purple', b:'Wrinkled', c:'Purple'})">Submit Answer</button>
+                </div>
+                <div class="feedback" id="feedback-q2"></div>
+            </div>
+
+            <!-- Q3: Genotypes from Phenotypes -->
+            <div class="question-card">
+                <div class="question-header">
+                    <div class="question-number">Q3</div>
+                    <div>
+                        <div class="question-text">Determine the possible genotypes given these phenotypes:</div>
+                        <span class="difficulty level2">Apply</span>
+                    </div>
+                </div>
+                <div style="margin-left: 50px;">
+                    <p style="margin: 0.5rem 0;"><strong>a) Tall plants, where T = tall (dominant), t = short</strong></p>
+                    <div class="options" id="q3a">
+                        <label class="option"><input type="radio" name="q3a" value="TT or Tt"> TT or Tt</label>
+                        <label class="option"><input type="radio" name="q3a" value="tt"> tt</label>
+                        <label class="option"><input type="radio" name="q3a" value="TT only"> TT only</label>
+                    </div>
+
+                    <p style="margin: 1rem 0 0.5rem 0;"><strong>b) Yellow flowers, where G = green (dominant), g = yellow</strong></p>
+                    <div class="options" id="q3b">
+                        <label class="option"><input type="radio" name="q3b" value="GG or Gg"> GG or Gg</label>
+                        <label class="option"><input type="radio" name="q3b" value="gg"> gg</label>
+                        <label class="option"><input type="radio" name="q3b" value="Gg only"> Gg only</label>
+                    </div>
+                </div>
+
+                <div class="button-group">
+                    <button class="btn-submit" onclick="checkQuestion('q3', {a:'TT or Tt', b:'gg'})">Submit Answer</button>
+                </div>
+                <div class="feedback" id="feedback-q3"></div>
+            </div>
+
+            <!-- Q4: Punnett Square (Bb × Bb) -->
+            <div class="question-card">
+                <div class="question-header">
+                    <div class="question-number">Q4</div>
+                    <div>
+                        <div class="question-text">Cross two heterozygous brown-eyed people (Bb × Bb). What percentage will have brown eyes?</div>
+                        <span class="difficulty level2">Apply</span>
+                    </div>
+                </div>
+                <div style="margin-left: 50px;">
+                    <div class="options" id="q4">
+                        <label class="option"><input type="radio" name="q4" value="25%"> 25%</label>
+                        <label class="option"><input type="radio" name="q4" value="50%"> 50%</label>
+                        <label class="option"><input type="radio" name="q4" value="75%"> 75%</label>
+                        <label class="option"><input type="radio" name="q4" value="100%"> 100%</label>
+                    </div>
+                </div>
+
+                <div class="button-group">
+                    <button class="btn-submit" onclick="checkQuestion('q4', {ans:'75%'})">Submit Answer</button>
+                </div>
+                <div class="feedback" id="feedback-q4"></div>
+            </div>
+
+            <!-- Q5: Punnett Square (Ff × ff) -->
+            <div class="question-card">
+                <div class="question-header">
+                    <div class="question-number">Q5</div>
+                    <div>
+                        <div class="question-text">Cross white flower (ff) × heterozygous purple (Ff). What percentage will be purple?</div>
+                        <span class="difficulty level2">Apply</span>
+                    </div>
+                </div>
+                <div style="margin-left: 50px;">
+                    <div class="options" id="q5">
+                        <label class="option"><input type="radio" name="q5" value="25%"> 25%</label>
+                        <label class="option"><input type="radio" name="q5" value="50%"> 50%</label>
+                        <label class="option"><input type="radio" name="q5" value="75%"> 75%</label>
+                        <label class="option"><input type="radio" name="q5" value="100%"> 100%</label>
+                    </div>
+                </div>
+
+                <div class="button-group">
+                    <button class="btn-submit" onclick="checkQuestion('q5', {ans:'50%'})">Submit Answer</button>
+                </div>
+                <div class="feedback" id="feedback-q5"></div>
+            </div>
+
+            <!-- Q6: Dihybrid Cross -->
+            <div class="question-card">
+                <div class="question-header">
+                    <div class="question-number">Q6</div>
+                    <div>
+                        <div class="question-text">Dihybrid Cross: RRTT (red, tall) × Rrtt (red, dwarf). How many out of 20 offspring will have yellow fruit and dwarf vines?</div>
+                        <span class="difficulty level3">Analyze</span>
+                    </div>
+                </div>
+                <div style="margin-left: 50px;">
+                    <div class="options" id="q6">
+                        <label class="option"><input type="radio" name="q6" value="0"> 0</label>
+                        <label class="option"><input type="radio" name="q6" value="5"> 5</label>
+                        <label class="option"><input type="radio" name="q6" value="10"> 10</label>
+                        <label class="option"><input type="radio" name="q6" value="15"> 15</label>
+                    </div>
+                </div>
+
+                <div class="button-group">
+                    <button class="btn-submit" onclick="checkQuestion('q6', {ans:'0'})">Submit Answer</button>
+                </div>
+                <div class="feedback" id="feedback-q6"></div>
+            </div>
+
+            <!-- Q7: Probability -->
+            <div class="question-card">
+                <div class="question-header">
+                    <div class="question-number">Q7</div>
+                    <div>
+                        <div class="question-text">Calculate the probability of each outcome for AaBbCc × AaBBcc:</div>
+                        <span class="difficulty level3">Analyze</span>
+                    </div>
+                </div>
+                <div style="margin-left: 50px;">
+                    <p style="margin: 0.5rem 0;"><strong>a) AABBCc:</strong></p>
+                    <div class="options" id="q7a">
+                        <label class="option"><input type="radio" name="q7a" value="1/16"> 1/16</label>
+                        <label class="option"><input type="radio" name="q7a" value="1/8"> 1/8</label>
+                        <label class="option"><input type="radio" name="q7a" value="1/4"> 1/4</label>
+                        <label class="option"><input type="radio" name="q7a" value="1/2"> 1/2</label>
+                    </div>
+
+                    <p style="margin: 1rem 0 0.5rem 0;"><strong>b) AaBbCc:</strong></p>
+                    <div class="options" id="q7b">
+                        <label class="option"><input type="radio" name="q7b" value="1/16"> 1/16</label>
+                        <label class="option"><input type="radio" name="q7b" value="1/8"> 1/8</label>
+                        <label class="option"><input type="radio" name="q7b" value="1/4"> 1/4</label>
+                        <label class="option"><input type="radio" name="q7b" value="1/2"> 1/2</label>
+                    </div>
+                </div>
+
+                <div class="button-group">
+                    <button class="btn-submit" onclick="checkQuestion('q7', {a:'1/16', b:'1/8'})">Submit Answer</button>
+                </div>
+                <div class="feedback" id="feedback-q7"></div>
+            </div>
+        </div>
+
+        <!-- TAB 2: COMPLEX INHERITANCE -->
+        <div class="tab-content" id="tab1">
+            <div class="section-score">
+                <div class="section-score-label">Complex Inheritance Section</div>
+                <div class="section-score-value" id="score1">0/8</div>
+            </div>
+
+            <!-- Q1: Multiple Alleles vs Polygenic -->
+            <div class="question-card">
+                <div class="question-header">
+                    <div class="question-number">Q1</div>
+                    <div>
+                        <div class="question-text">What is the difference between multiple alleles and polygenic traits?</div>
+                        <span class="difficulty level2">Apply</span>
+                    </div>
+                </div>
+                <div style="margin-left: 50px;">
+                    <div class="options" id="q1c1">
+                        <label class="option"><input type="radio" name="q1c1" value="opt1"> Multiple alleles: many versions of ONE gene. Polygenic: MANY genes control ONE trait</label>
+                        <label class="option"><input type="radio" name="q1c1" value="opt2"> Multiple alleles: MANY genes control ONE trait. Polygenic: many versions of ONE gene</label>
+                        <label class="option"><input type="radio" name="q1c1" value="opt3"> They are the same thing</label>
+                    </div>
+                </div>
+
+                <div class="button-group">
+                    <button class="btn-submit" onclick="checkQuestion('q1c1', {ans:'opt1'})">Submit Answer</button>
+                </div>
+                <div class="feedback" id="feedback-q1c1"></div>
+            </div>
+
+            <!-- Q2: Codominance vs Incomplete Dominance -->
+            <div class="question-card">
+                <div class="question-header">
+                    <div class="question-number">Q2</div>
+                    <div>
+                        <div class="question-text">What is the difference between codominance and incomplete dominance?</div>
+                        <span class="difficulty level2">Apply</span>
+                    </div>
+                </div>
+                <div style="margin-left: 50px;">
+                    <div class="options" id="q2c1">
+                        <label class="option"><input type="radio" name="q2c1" value="opt1"> Codominance: both alleles fully shown separately. Incomplete dominance: heterozygous is a BLEND</label>
+                        <label class="option"><input type="radio" name="q2c1" value="opt2"> Codominance: heterozygous is a blend. Incomplete dominance: both alleles fully shown</label>
+                        <label class="option"><input type="radio" name="q2c1" value="opt3"> They are the same thing</label>
+                    </div>
+                </div>
+
+                <div class="button-group">
+                    <button class="btn-submit" onclick="checkQuestion('q2c1', {ans:'opt1'})">Submit Answer</button>
+                </div>
+                <div class="feedback" id="feedback-q2c1"></div>
+            </div>
+
+            <!-- Q3: Blood Type -->
+            <div class="question-card">
+                <div class="question-header">
+                    <div class="question-number">Q3</div>
+                    <div>
+                        <div class="question-text">AB blood type is an example of which inheritance pattern?</div>
+                        <span class="difficulty level2">Apply</span>
+                    </div>
+                </div>
+                <div style="margin-left: 50px;">
+                    <div class="options" id="q3c1">
+                        <label class="option"><input type="radio" name="q3c1" value="opt1"> Codominance and Multiple Alleles</label>
+                        <label class="option"><input type="radio" name="q3c1" value="opt2"> Incomplete Dominance only</label>
+                        <label class="option"><input type="radio" name="q3c1" value="opt3"> Simple Mendelian Dominance</label>
+                    </div>
+                </div>
+
+                <div class="button-group">
+                    <button class="btn-submit" onclick="checkQuestion('q3c1', {ans:'opt1'})">Submit Answer</button>
+                </div>
+                <div class="feedback" id="feedback-q3c1"></div>
+            </div>
+
+            <!-- Q4: Linked Genes -->
+            <div class="question-card">
+                <div class="question-header">
+                    <div class="question-number">Q4</div>
+                    <div>
+                        <div class="question-text">Which pair of traits are most likely LINKED (on the same chromosome)?</div>
+                        <span class="difficulty level2">Apply</span>
+                    </div>
+                </div>
+                <div style="margin-left: 50px;">
+                    <div class="options" id="q4c1">
+                        <label class="option"><input type="radio" name="q4c1" value="opt1"> Red hair and freckles</label>
+                        <label class="option"><input type="radio" name="q4c1" value="opt2"> Blonde hair and brown eyes</label>
+                        <label class="option"><input type="radio" name="q4c1" value="opt3"> Height and eye color</label>
+                    </div>
+                </div>
+
+                <div class="button-group">
+                    <button class="btn-submit" onclick="checkQuestion('q4c1', {ans:'opt1'})">Submit Answer</button>
+                </div>
+                <div class="feedback" id="feedback-q4c1"></div>
+            </div>
+
+            <!-- Q5: Dog Breeding -->
+            <div class="question-card">
+                <div class="question-header">
+                    <div class="question-number">Q5</div>
+                    <div>
+                        <div class="question-text">Dog fur color shows incomplete dominance: BB = dark brown, BB' = light brown, B'B' = white. Millie (light brown) wants multiple colors in litter. Should she mate with Denver (BB' × BB' produces 1 dark, 2 light, 1 white) or Charley (BB' × B'B' produces 2 light, 2 white)?</div>
+                        <span class="difficulty level3">Analyze</span>
+                    </div>
+                </div>
+                <div style="margin-left: 50px;">
+                    <div class="options" id="q5c1">
+                        <label class="option"><input type="radio" name="q5c1" value="Denver"> Denver</label>
+                        <label class="option"><input type="radio" name="q5c1" value="Charley"> Charley</label>
+                    </div>
+                </div>
+
+                <div class="button-group">
+                    <button class="btn-submit" onclick="checkQuestion('q5c1', {ans:'Denver'})">Submit Answer</button>
+                </div>
+                <div class="feedback" id="feedback-q5c1"></div>
+            </div>
+
+            <!-- Q6: Codominance Flower -->
+            <div class="question-card">
+                <div class="question-header">
+                    <div class="question-number">Q6</div>
+                    <div>
+                        <div class="question-text">Green flowers (GG) and orange flowers (OO) show codominance. All GG × OO offspring will be:</div>
+                        <span class="difficulty level2">Apply</span>
+                    </div>
+                </div>
+                <div style="margin-left: 50px;">
+                    <div class="options" id="q6c1">
+                        <label class="option"><input type="radio" name="q6c1" value="opt1"> 100% speckled (GO)</label>
+                        <label class="option"><input type="radio" name="q6c1" value="opt2"> 50% green, 50% orange</label>
+                        <label class="option"><input type="radio" name="q6c1" value="opt3"> 100% yellow (blend)</label>
+                    </div>
+                </div>
+
+                <div class="button-group">
+                    <button class="btn-submit" onclick="checkQuestion('q6c1', {ans:'opt1'})">Submit Answer</button>
+                </div>
+                <div class="feedback" id="feedback-q6c1"></div>
+            </div>
+
+            <!-- Q7: Blood Type Problem -->
+            <div class="question-card">
+                <div class="question-header">
+                    <div class="question-number">Q7</div>
+                    <div>
+                        <div class="question-text">A person with type A blood and a person with type B blood want a type O child. What is the probability?</div>
+                        <span class="difficulty level3">Analyze</span>
+                    </div>
+                </div>
+                <div style="margin-left: 50px;">
+                    <div class="options" id="q7c1">
+                        <label class="option"><input type="radio" name="q7c1" value="0%"> 0%</label>
+                        <label class="option"><input type="radio" name="q7c1" value="25%"> 25%</label>
+                        <label class="option"><input type="radio" name="q7c1" value="50%"> 50%</label>
+                        <label class="option"><input type="radio" name="q7c1" value="100%"> 100%</label>
+                    </div>
+                </div>
+
+                <div class="button-group">
+                    <button class="btn-submit" onclick="checkQuestion('q7c1', {ans:'25%'})">Submit Answer</button>
+                </div>
+                <div class="feedback" id="feedback-q7c1"></div>
+            </div>
+
+            <!-- Q8: Sex-linked Inheritance -->
+            <div class="question-card">
+                <div class="question-header">
+                    <div class="question-number">Q8</div>
+                    <div>
+                        <div class="question-text">Color blindness is X-linked recessive. Cross: X^B X^b (carrier female) × X^B Y (normal male). What percentage of offspring will be colorblind?</div>
+                        <span class="difficulty level3">Analyze</span>
+                    </div>
+                </div>
+                <div style="margin-left: 50px;">
+                    <div class="options" id="q8c1">
+                        <label class="option"><input type="radio" name="q8c1" value="0%"> 0%</label>
+                        <label class="option"><input type="radio" name="q8c1" value="25%"> 25%</label>
+                        <label class="option"><input type="radio" name="q8c1" value="50%"> 50%</label>
+                        <label class="option"><input type="radio" name="q8c1" value="75%"> 75%</label>
+                    </div>
+                </div>
+
+                <div class="button-group">
+                    <button class="btn-submit" onclick="checkQuestion('q8c1', {ans:'25%'})">Submit Answer</button>
+                </div>
+                <div class="feedback" id="feedback-q8c1"></div>
+            </div>
+        </div>
+
+        <!-- TAB 3: UNIT TEST REVIEW -->
+        <div class="tab-content" id="tab2">
+            <div class="section-score">
+                <div class="section-score-label">Unit Test Review Section</div>
+                <div class="section-score-value" id="score2">0/28</div>
+            </div>
+
+            <h2 style="font-family: 'Instrument Serif', serif; color: #1B2A4A; margin: 2rem 0 1rem 0; font-size: 1.4rem;">Concept 1: Mendelian Genetics</h2>
+
+            <!-- Test Q1 -->
+            <div class="question-card">
+                <div class="question-header">
+                    <div class="question-number">1</div>
+                    <div>
+                        <div class="question-text">What is a dominant allele?</div>
+                        <span class="difficulty level1">Recall</span>
+                    </div>
+                </div>
+                <div style="margin-left: 50px;">
+                    <div class="options" id="testq1">
+                        <label class="option"><input type="radio" name="testq1" value="A"> An allele that is always expressed, whether homozygous or heterozygous</label>
+                        <label class="option"><input type="radio" name="testq1" value="B"> An allele that is always expressed, whether homozygous or heterozygous</label>
+                        <label class="option"><input type="radio" name="testq1" value="C"> An allele that only appears in heterozygous organisms</label>
+                        <label class="option"><input type="radio" name="testq1" value="D"> An allele that comes from the mother</label>
+                    </div>
+                </div>
+                <div class="button-group">
+                    <button class="btn-submit" onclick="checkMCQuestion('testq1', 'B')">Submit Answer</button>
+                </div>
+                <div class="feedback" id="feedback-testq1"></div>
+            </div>
+
+            <!-- Test Q2 -->
+            <div class="question-card">
+                <div class="question-header">
+                    <div class="question-number">2</div>
+                    <div>
+                        <div class="question-text">Which of Mendel's laws explains why a heterozygous (Aa) organism shows the dominant phenotype?</div>
+                        <span class="difficulty level2">Apply</span>
+                    </div>
+                </div>
+                <div style="margin-left: 50px;">
+                    <div class="options" id="testq2">
+                        <label class="option"><input type="radio" name="testq2" value="A"> Law of Dominance</label>
+                        <label class="option"><input type="radio" name="testq2" value="B"> Law of Segregation</label>
+                        <label class="option"><input type="radio" name="testq2" value="C"> Law of Independent Assortment</label>
+                        <label class="option"><input type="radio" name="testq2" value="D"> Law of Inheritance</label>
+                    </div>
+                </div>
+                <div class="button-group">
+                    <button class="btn-submit" onclick="checkMCQuestion('testq2', 'A')">Submit Answer</button>
+                </div>
+                <div class="feedback" id="feedback-testq2"></div>
+            </div>
+
+            <!-- Test Q3 -->
+            <div class="question-card">
+                <div class="question-header">
+                    <div class="question-number">3</div>
+                    <div>
+                        <div class="question-text">When you cross Gg × Gg, what fraction of offspring will have the genotype gg?</div>
+                        <span class="difficulty level2">Apply</span>
+                    </div>
+                </div>
+                <div style="margin-left: 50px;">
+                    <div class="options" id="testq3">
+                        <label class="option"><input type="radio" name="testq3" value="A"> 1/4 or 25%</label>
+                        <label class="option"><input type="radio" name="testq3" value="B"> 1/2 or 50%</label>
+                        <label class="option"><input type="radio" name="testq3" value="C"> 3/4 or 75%</label>
+                        <label class="option"><input type="radio" name="testq3" value="D"> 1/16 or 6.25%</label>
+                    </div>
+                </div>
+                <div class="button-group">
+                    <button class="btn-submit" onclick="checkMCQuestion('testq3', 'A')">Submit Answer</button>
+                </div>
+                <div class="feedback" id="feedback-testq3"></div>
+            </div>
+
+            <!-- Test Q4 -->
+            <div class="question-card">
+                <div class="question-header">
+                    <div class="question-number">4</div>
+                    <div>
+                        <div class="question-text">Which law states that organisms inherit TWO copies of each gene, and pass on only ONE to their offspring?</div>
+                        <span class="difficulty level1">Recall</span>
+                    </div>
+                </div>
+                <div style="margin-left: 50px;">
+                    <div class="options" id="testq4">
+                        <label class="option"><input type="radio" name="testq4" value="A"> Law of Dominance</label>
+                        <label class="option"><input type="radio" name="testq4" value="B"> Law of Segregation</label>
+                        <label class="option"><input type="radio" name="testq4" value="C"> Law of Independent Assortment</label>
+                        <label class="option"><input type="radio" name="testq4" value="D"> Law of Mutation</label>
+                    </div>
+                </div>
+                <div class="button-group">
+                    <button class="btn-submit" onclick="checkMCQuestion('testq4', 'B')">Submit Answer</button>
+                </div>
+                <div class="feedback" id="feedback-testq4"></div>
+            </div>
+
+            <!-- Test Q5 -->
+            <div class="question-card">
+                <div class="question-header">
+                    <div class="question-number">5</div>
+                    <div>
+                        <div class="question-text">A TEST CROSS involves crossing an organism with a dominant phenotype with a homozygous recessive (aa). What ratio would you expect from Aa × aa?</div>
+                        <span class="difficulty level2">Apply</span>
+                    </div>
+                </div>
+                <div style="margin-left: 50px;">
+                    <div class="options" id="testq5">
+                        <label class="option"><input type="radio" name="testq5" value="A"> 3:1</label>
+                        <label class="option"><input type="radio" name="testq5" value="B"> 1:1 (50:50)</label>
+                        <label class="option"><input type="radio" name="testq5" value="C"> 9:3:3:1</label>
+                        <label class="option"><input type="radio" name="testq5" value="D"> All dominant</label>
+                    </div>
+                </div>
+                <div class="button-group">
+                    <button class="btn-submit" onclick="checkMCQuestion('testq5', 'B')">Submit Answer</button>
+                </div>
+                <div class="feedback" id="feedback-testq5"></div>
+            </div>
+
+            <!-- Test Q6 -->
+            <div class="question-card">
+                <div class="question-header">
+                    <div class="question-number">6</div>
+                    <div>
+                        <div class="question-text">If a recessive trait appears in the offspring of two parents who both show the dominant trait, what must be true?</div>
+                        <span class="difficulty level3">Analyze</span>
+                    </div>
+                </div>
+                <div style="margin-left: 50px;">
+                    <div class="options" id="testq6">
+                        <label class="option"><input type="radio" name="testq6" value="A"> One parent is homozygous dominant and one is heterozygous</label>
+                        <label class="option"><input type="radio" name="testq6" value="B"> Both parents are heterozygous (Aa)</label>
+                        <label class="option"><input type="radio" name="testq6" value="C"> The trait must have skipped a generation</label>
+                        <label class="option"><input type="radio" name="testq6" value="D"> It's impossible for this to happen</label>
+                    </div>
+                </div>
+                <div class="button-group">
+                    <button class="btn-submit" onclick="checkMCQuestion('testq6', 'B')">Submit Answer</button>
+                </div>
+                <div class="feedback" id="feedback-testq6"></div>
+            </div>
+
+            <!-- Test Q7 -->
+            <div class="question-card">
+                <div class="question-header">
+                    <div class="question-number">7</div>
+                    <div>
+                        <div class="question-text">A DIHYBRID cross (AaBb × AaBb) produces what phenotypic ratio?</div>
+                        <span class="difficulty level2">Apply</span>
+                    </div>
+                </div>
+                <div style="margin-left: 50px;">
+                    <div class="options" id="testq7">
+                        <label class="option"><input type="radio" name="testq7" value="A"> 1:1:1:1</label>
+                        <label class="option"><input type="radio" name="testq7" value="B"> 3:1</label>
+                        <label class="option"><input type="radio" name="testq7" value="C"> 9:3:3:1</label>
+                        <label class="option"><input type="radio" name="testq7" value="D"> 1:2:1</label>
+                    </div>
+                </div>
+                <div class="button-group">
+                    <button class="btn-submit" onclick="checkMCQuestion('testq7', 'C')">Submit Answer</button>
+                </div>
+                <div class="feedback" id="feedback-testq7"></div>
+            </div>
+
+            <h2 style="font-family: 'Instrument Serif', serif; color: #1B2A4A; margin: 2rem 0 1rem 0; font-size: 1.4rem;">Concept 2: Complex Inheritance</h2>
+
+            <!-- Test Q11 -->
+            <div class="question-card">
+                <div class="question-header">
+                    <div class="question-number">11</div>
+                    <div>
+                        <div class="question-text">A girl is color blind (X-linked recessive). What must be true of her parents?</div>
+                        <span class="difficulty level3">Analyze</span>
+                    </div>
+                </div>
+                <div style="margin-left: 50px;">
+                    <div class="options" id="testq11">
+                        <label class="option"><input type="radio" name="testq11" value="A"> One parent is color blind</label>
+                        <label class="option"><input type="radio" name="testq11" value="B"> Her father must be color blind; her mother must carry the allele</label>
+                        <label class="option"><input type="radio" name="testq11" value="C"> Both parents must have two recessive alleles</label>
+                        <label class="option"><input type="radio" name="testq11" value="D"> The mother must be a carrier</label>
+                    </div>
+                </div>
+                <div class="button-group">
+                    <button class="btn-submit" onclick="checkMCQuestion('testq11', 'B')">Submit Answer</button>
+                </div>
+                <div class="feedback" id="feedback-testq11"></div>
+            </div>
+
+            <!-- Test Q12 -->
+            <div class="question-card">
+                <div class="question-header">
+                    <div class="question-number">12</div>
+                    <div>
+                        <div class="question-text">Human height shows a continuous range from very short to very tall. This is an example of:</div>
+                        <span class="difficulty level2">Apply</span>
+                    </div>
+                </div>
+                <div style="margin-left: 50px;">
+                    <div class="options" id="testq12">
+                        <label class="option"><input type="radio" name="testq12" value="A"> Multiple alleles</label>
+                        <label class="option"><input type="radio" name="testq12" value="B"> Sex-linked inheritance</label>
+                        <label class="option"><input type="radio" name="testq12" value="C"> Polygenic inheritance</label>
+                        <label class="option"><input type="radio" name="testq12" value="D"> Codominance</label>
+                    </div>
+                </div>
+                <div class="button-group">
+                    <button class="btn-submit" onclick="checkMCQuestion('testq12', 'C')">Submit Answer</button>
+                </div>
+                <div class="feedback" id="feedback-testq12"></div>
+            </div>
+
+            <!-- Test Q13 -->
+            <div class="question-card">
+                <div class="question-header">
+                    <div class="question-number">13</div>
+                    <div>
+                        <div class="question-text">Genes that are located close together on the same chromosome tend to be inherited together. These are called:</div>
+                        <span class="difficulty level1">Recall</span>
+                    </div>
+                </div>
+                <div style="margin-left: 50px;">
+                    <div class="options" id="testq13">
+                        <label class="option"><input type="radio" name="testq13" value="A"> Linked genes</label>
+                        <label class="option"><input type="radio" name="testq13" value="B"> Homologous genes</label>
+                        <label class="option"><input type="radio" name="testq13" value="C"> Recessive genes</label>
+                        <label class="option"><input type="radio" name="testq13" value="D"> Alleles</label>
+                    </div>
+                </div>
+                <div class="button-group">
+                    <button class="btn-submit" onclick="checkMCQuestion('testq13', 'A')">Submit Answer</button>
+                </div>
+                <div class="feedback" id="feedback-testq13"></div>
+            </div>
+
+            <!-- Test Q14 -->
+            <div class="question-card">
+                <div class="question-header">
+                    <div class="question-number">14</div>
+                    <div>
+                        <div class="question-text">Looking at a genetic map, which genes are CLOSEST together?</div>
+                        <span class="difficulty level2">Apply</span>
+                    </div>
+                </div>
+                <div style="margin-left: 50px;">
+                    <div class="options" id="testq14">
+                        <label class="option"><input type="radio" name="testq14" value="A"> Genes A and B (1 map unit apart)</label>
+                        <label class="option"><input type="radio" name="testq14" value="B"> Genes B and C (5 map units apart)</label>
+                        <label class="option"><input type="radio" name="testq14" value="C"> Genes A and C (6 map units apart)</label>
+                        <label class="option"><input type="radio" name="testq14" value="D"> All equally spaced</label>
+                    </div>
+                </div>
+                <div class="button-group">
+                    <button class="btn-submit" onclick="checkMCQuestion('testq14', 'A')">Submit Answer</button>
+                </div>
+                <div class="feedback" id="feedback-testq14"></div>
+            </div>
+
+            <!-- Test Q15 -->
+            <div class="question-card">
+                <div class="question-header">
+                    <div class="question-number">15</div>
+                    <div>
+                        <div class="question-text">When two genes affect one trait (like petal color determined by genes A and B), this is called:</div>
+                        <span class="difficulty level2">Apply</span>
+                    </div>
+                </div>
+                <div style="margin-left: 50px;">
+                    <div class="options" id="testq15">
+                        <label class="option"><input type="radio" name="testq15" value="A"> Incomplete dominance</label>
+                        <label class="option"><input type="radio" name="testq15" value="B"> Multiple alleles</label>
+                        <label class="option"><input type="radio" name="testq15" value="C"> Polygenic inheritance</label>
+                        <label class="option"><input type="radio" name="testq15" value="D"> Sex-linked inheritance</label>
+                    </div>
+                </div>
+                <div class="button-group">
+                    <button class="btn-submit" onclick="checkMCQuestion('testq15', 'C')">Submit Answer</button>
+                </div>
+                <div class="feedback" id="feedback-testq15"></div>
+            </div>
+
+            <!-- Test Q16 -->
+            <div class="question-card">
+                <div class="question-header">
+                    <div class="question-number">16</div>
+                    <div>
+                        <div class="question-text">Males have only ONE X chromosome (XY). Why can a recessive allele on the X chromosome ALWAYS be expressed in males?</div>
+                        <span class="difficulty level3">Analyze</span>
+                    </div>
+                </div>
+                <div style="margin-left: 50px;">
+                    <div class="options" id="testq16">
+                        <label class="option"><input type="radio" name="testq16" value="A"> Because the Y chromosome carries a dominant allele</label>
+                        <label class="option"><input type="radio" name="testq16" value="B"> Because males have more chromosomes than females</label>
+                        <label class="option"><input type="radio" name="testq16" value="C"> Because the Y chromosome cannot mask alleles on the X</label>
+                        <label class="option"><input type="radio" name="testq16" value="D"> Because males have stronger genes</label>
+                    </div>
+                </div>
+                <div class="button-group">
+                    <button class="btn-submit" onclick="checkMCQuestion('testq16', 'C')">Submit Answer</button>
+                </div>
+                <div class="feedback" id="feedback-testq16"></div>
+            </div>
+
+            <!-- Test Q17 -->
+            <div class="question-card">
+                <div class="question-header">
+                    <div class="question-number">17</div>
+                    <div>
+                        <div class="question-text">Looking at a karyotype, which pairs of chromosomes are HOMOLOGOUS?</div>
+                        <span class="difficulty level1">Recall</span>
+                    </div>
+                </div>
+                <div style="margin-left: 50px;">
+                    <div class="options" id="testq17">
+                        <label class="option"><input type="radio" name="testq17" value="A"> Chromosomes A and C (same size and banding pattern)</label>
+                        <label class="option"><input type="radio" name="testq17" value="B"> Chromosomes B and C (different sizes)</label>
+                        <label class="option"><input type="radio" name="testq17" value="C"> Chromosomes A and C (same genes, different sizes)</label>
+                        <label class="option"><input type="radio" name="testq17" value="D"> The X and Y chromosomes</label>
+                    </div>
+                </div>
+                <div class="button-group">
+                    <button class="btn-submit" onclick="checkMCQuestion('testq17', 'A')">Submit Answer</button>
+                </div>
+                <div class="feedback" id="feedback-testq17"></div>
+            </div>
+
+            <h2 style="font-family: 'Instrument Serif', serif; color: #1B2A4A; margin: 2rem 0 1rem 0; font-size: 1.4rem;">Concept 3: Mutations & Pedigrees</h2>
+
+            <!-- Test Q21 -->
+            <div class="question-card">
+                <div class="question-header">
+                    <div class="question-number">21</div>
+                    <div>
+                        <div class="question-text">For a mutation to be passed to the next generation, it must occur in:</div>
+                        <span class="difficulty level2">Apply</span>
+                    </div>
+                </div>
+                <div style="margin-left: 50px;">
+                    <div class="options" id="testq21">
+                        <label class="option"><input type="radio" name="testq21" value="A"> Body cells (somatic cells)</label>
+                        <label class="option"><input type="radio" name="testq21" value="B"> Sex cells (gametes)</label>
+                        <label class="option"><input type="radio" name="testq21" value="C"> Skin cells</label>
+                        <label class="option"><input type="radio" name="testq21" value="D"> Muscle cells</label>
+                    </div>
+                </div>
+                <div class="button-group">
+                    <button class="btn-submit" onclick="checkMCQuestion('testq21', 'B')">Submit Answer</button>
+                </div>
+                <div class="feedback" id="feedback-testq21"></div>
+            </div>
+
+            <!-- Test Q22 -->
+            <div class="question-card">
+                <div class="question-header">
+                    <div class="question-number">22</div>
+                    <div>
+                        <div class="question-text">In a pedigree, what symbol represents an AFFECTED female?</div>
+                        <span class="difficulty level1">Recall</span>
+                    </div>
+                </div>
+                <div style="margin-left: 50px;">
+                    <div class="options" id="testq22">
+                        <label class="option"><input type="radio" name="testq22" value="A"> Shaded circle</label>
+                        <label class="option"><input type="radio" name="testq22" value="B"> Shaded square</label>
+                        <label class="option"><input type="radio" name="testq22" value="C"> Empty circle</label>
+                        <label class="option"><input type="radio" name="testq22" value="D"> Half-shaded square</label>
+                    </div>
+                </div>
+                <div class="button-group">
+                    <button class="btn-submit" onclick="checkMCQuestion('testq22', 'A')">Submit Answer</button>
+                </div>
+                <div class="feedback" id="feedback-testq22"></div>
+            </div>
+
+            <!-- Test Q23 -->
+            <div class="question-card">
+                <div class="question-header">
+                    <div class="question-number">23</div>
+                    <div>
+                        <div class="question-text">If two unaffected parents have a child with a recessive genetic disorder, what must BOTH parents be?</div>
+                        <span class="difficulty level3">Analyze</span>
+                    </div>
+                </div>
+                <div style="margin-left: 50px;">
+                    <div class="options" id="testq23">
+                        <label class="option"><input type="radio" name="testq23" value="A"> Homozygous dominant</label>
+                        <label class="option"><input type="radio" name="testq23" value="B"> Homozygous recessive</label>
+                        <label class="option"><input type="radio" name="testq23" value="C"> Heterozygous (carriers)</label>
+                        <label class="option"><input type="radio" name="testq23" value="D"> It's impossible</label>
+                    </div>
+                </div>
+                <div class="button-group">
+                    <button class="btn-submit" onclick="checkMCQuestion('testq23', 'C')">Submit Answer</button>
+                </div>
+                <div class="feedback" id="feedback-testq23"></div>
+            </div>
+
+            <!-- Test Q24 -->
+            <div class="question-card">
+                <div class="question-header">
+                    <div class="question-number">24</div>
+                    <div>
+                        <div class="question-text">A mutation that changes a single protein is most likely a:</div>
+                        <span class="difficulty level2">Apply</span>
+                    </div>
+                </div>
+                <div style="margin-left: 50px;">
+                    <div class="options" id="testq24">
+                        <label class="option"><input type="radio" name="testq24" value="A"> Gene mutation</label>
+                        <label class="option"><input type="radio" name="testq24" value="B"> Chromosomal mutation</label>
+                        <label class="option"><input type="radio" name="testq24" value="C"> Nondisjunction</label>
+                        <label class="option"><input type="radio" name="testq24" value="D"> Deletion</label>
+                    </div>
+                </div>
+                <div class="button-group">
+                    <button class="btn-submit" onclick="checkMCQuestion('testq24', 'A')">Submit Answer</button>
+                </div>
+                <div class="feedback" id="feedback-testq24"></div>
+            </div>
+
+            <!-- Test Q25 -->
+            <div class="question-card">
+                <div class="question-header">
+                    <div class="question-number">25</div>
+                    <div>
+                        <div class="question-text">An XXY individual likely resulted from:</div>
+                        <span class="difficulty level2">Apply</span>
+                    </div>
+                </div>
+                <div style="margin-left: 50px;">
+                    <div class="options" id="testq25">
+                        <label class="option"><input type="radio" name="testq25" value="A"> A point mutation</label>
+                        <label class="option"><input type="radio" name="testq25" value="B"> A deletion</label>
+                        <label class="option"><input type="radio" name="testq25" value="C"> A translocation</label>
+                        <label class="option"><input type="radio" name="testq25" value="D"> Nondisjunction</label>
+                    </div>
+                </div>
+                <div class="button-group">
+                    <button class="btn-submit" onclick="checkMCQuestion('testq25', 'D')">Submit Answer</button>
+                </div>
+                <div class="feedback" id="feedback-testq25"></div>
+            </div>
+
+            <!-- Test Q26 -->
+            <div class="question-card">
+                <div class="question-header">
+                    <div class="question-number">26</div>
+                    <div>
+                        <div class="question-text">A genetic disorder that affects males and females equally and requires two recessive alleles to appear is:</div>
+                        <span class="difficulty level2">Apply</span>
+                    </div>
+                </div>
+                <div style="margin-left: 50px;">
+                    <div class="options" id="testq26">
+                        <label class="option"><input type="radio" name="testq26" value="A"> Autosomal recessive</label>
+                        <label class="option"><input type="radio" name="testq26" value="B"> Autosomal dominant</label>
+                        <label class="option"><input type="radio" name="testq26" value="C"> X-linked recessive</label>
+                        <label class="option"><input type="radio" name="testq26" value="D"> Y-linked</label>
+                    </div>
+                </div>
+                <div class="button-group">
+                    <button class="btn-submit" onclick="checkMCQuestion('testq26', 'A')">Submit Answer</button>
+                </div>
+                <div class="feedback" id="feedback-testq26"></div>
+            </div>
+
+            <!-- Test Q27 -->
+            <div class="question-card">
+                <div class="question-header">
+                    <div class="question-number">27</div>
+                    <div>
+                        <div class="question-text">What do mutagens do?</div>
+                        <span class="difficulty level1">Recall</span>
+                    </div>
+                </div>
+                <div style="margin-left: 50px;">
+                    <div class="options" id="testq27">
+                        <label class="option"><input type="radio" name="testq27" value="A"> They repair DNA damage</label>
+                        <label class="option"><input type="radio" name="testq27" value="B"> They cause mutations in DNA sequence</label>
+                        <label class="option"><input type="radio" name="testq27" value="C"> They prevent cell division</label>
+                        <label class="option"><input type="radio" name="testq27" value="D"> They carry genetic information</label>
+                    </div>
+                </div>
+                <div class="button-group">
+                    <button class="btn-submit" onclick="checkMCQuestion('testq27', 'B')">Submit Answer</button>
+                </div>
+                <div class="feedback" id="feedback-testq27"></div>
+            </div>
+
+            <!-- Test Q28 -->
+            <div class="question-card">
+                <div class="question-header">
+                    <div class="question-number">28</div>
+                    <div>
+                        <div class="question-text">Which condition is the result of autosomal nondisjunction during meiosis?</div>
+                        <span class="difficulty level2">Apply</span>
+                    </div>
+                </div>
+                <div style="margin-left: 50px;">
+                    <div class="options" id="testq28">
+                        <label class="option"><input type="radio" name="testq28" value="A"> Down syndrome (Trisomy 21)</label>
+                        <label class="option"><input type="radio" name="testq28" value="B"> Hemophilia</label>
+                        <label class="option"><input type="radio" name="testq28" value="C"> Cystic fibrosis</label>
+                        <label class="option"><input type="radio" name="testq28" value="D"> Color blindness</label>
+                    </div>
+                </div>
+                <div class="button-group">
+                    <button class="btn-submit" onclick="checkMCQuestion('testq28', 'A')">Submit Answer</button>
+                </div>
+                <div class="feedback" id="feedback-testq28"></div>
+            </div>
+
+            <h2 style="font-family: 'Instrument Serif', serif; color: #1B2A4A; margin: 2rem 0 1rem 0; font-size: 1.4rem;">Concept 4: Biotechnology</h2>
+
+            <!-- Test Q32 -->
+            <div class="question-card">
+                <div class="question-header">
+                    <div class="question-number">32</div>
+                    <div>
+                        <div class="question-text">Selective breeding is used to:</div>
+                        <span class="difficulty level1">Recall</span>
+                    </div>
+                </div>
+                <div style="margin-left: 50px;">
+                    <div class="options" id="testq32">
+                        <label class="option"><input type="radio" name="testq32" value="A"> Prevent mutations</label>
+                        <label class="option"><input type="radio" name="testq32" value="B"> Create genetic diversity</label>
+                        <label class="option"><input type="radio" name="testq32" value="C"> Produce identical organisms</label>
+                        <label class="option"><input type="radio" name="testq32" value="D"> Develop desired traits in offspring</label>
+                    </div>
+                </div>
+                <div class="button-group">
+                    <button class="btn-submit" onclick="checkMCQuestion('testq32', 'D')">Submit Answer</button>
+                </div>
+                <div class="feedback" id="feedback-testq32"></div>
+            </div>
+
+            <!-- Test Q33 -->
+            <div class="question-card">
+                <div class="question-header">
+                    <div class="question-number">33</div>
+                    <div>
+                        <div class="question-text">In DNA fingerprinting, which suspect matches the crime scene DNA?</div>
+                        <span class="difficulty level2">Apply</span>
+                    </div>
+                </div>
+                <div style="margin-left: 50px;">
+                    <div class="options" id="testq33">
+                        <label class="option"><input type="radio" name="testq33" value="A"> Suspect A</label>
+                        <label class="option"><input type="radio" name="testq33" value="B"> Suspect B</label>
+                        <label class="option"><input type="radio" name="testq33" value="C"> Suspect C</label>
+                        <label class="option"><input type="radio" name="testq33" value="D"> None of them</label>
+                    </div>
+                </div>
+                <div class="button-group">
+                    <button class="btn-submit" onclick="checkMCQuestion('testq33', 'C')">Submit Answer</button>
+                </div>
+                <div class="feedback" id="feedback-testq33"></div>
+            </div>
+
+            <!-- Test Q34 -->
+            <div class="question-card">
+                <div class="question-header">
+                    <div class="question-number">34</div>
+                    <div>
+                        <div class="question-text">What is the purpose of creating a genetic map?</div>
+                        <span class="difficulty level2">Apply</span>
+                    </div>
+                </div>
+                <div style="margin-left: 50px;">
+                    <div class="options" id="testq34">
+                        <label class="option"><input type="radio" name="testq34" value="A"> To map genes on chromosomes</label>
+                        <label class="option"><input type="radio" name="testq34" value="B"> To identify mutations</label>
+                        <label class="option"><input type="radio" name="testq34" value="C"> To find recombination frequencies</label>
+                        <label class="option"><input type="radio" name="testq34" value="D"> Both A and C</label>
+                    </div>
+                </div>
+                <div class="button-group">
+                    <button class="btn-submit" onclick="checkMCQuestion('testq34', 'A')">Submit Answer</button>
+                </div>
+                <div class="feedback" id="feedback-testq34"></div>
+            </div>
+
+            <!-- Test Q35 -->
+            <div class="question-card">
+                <div class="question-header">
+                    <div class="question-number">35</div>
+                    <div>
+                        <div class="question-text">PCR (Polymerase Chain Reaction) is used to:</div>
+                        <span class="difficulty level1">Recall</span>
+                    </div>
+                </div>
+                <div style="margin-left: 50px;">
+                    <div class="options" id="testq35">
+                        <label class="option"><input type="radio" name="testq35" value="A"> Make millions of copies of DNA</label>
+                        <label class="option"><input type="radio" name="testq35" value="B"> Cut DNA into fragments</label>
+                        <label class="option"><input type="radio" name="testq35" value="C"> Identify mutations only</label>
+                        <label class="option"><input type="radio" name="testq35" value="D"> Repair damaged DNA</label>
+                    </div>
+                </div>
+                <div class="button-group">
+                    <button class="btn-submit" onclick="checkMCQuestion('testq35', 'A')">Submit Answer</button>
+                </div>
+                <div class="feedback" id="feedback-testq35"></div>
+            </div>
+
+            <h2 style="font-family: 'Instrument Serif', serif; color: #1B2A4A; margin: 2rem 0 1rem 0; font-size: 1.4rem;">Cumulative Review</h2>
+
+            <!-- Test Q39 -->
+            <div class="question-card">
+                <div class="question-header">
+                    <div class="question-number">39</div>
+                    <div>
+                        <div class="question-text">After meiosis I and II, a cell becomes:</div>
+                        <span class="difficulty level2">Apply</span>
+                    </div>
+                </div>
+                <div style="margin-left: 50px;">
+                    <div class="options" id="testq39">
+                        <label class="option"><input type="radio" name="testq39" value="A"> Diploid with duplicated chromosomes</label>
+                        <label class="option"><input type="radio" name="testq39" value="B"> Diploid with single chromosomes</label>
+                        <label class="option"><input type="radio" name="testq39" value="C"> Haploid</label>
+                        <label class="option"><input type="radio" name="testq39" value="D"> Triploid</label>
+                        <label class="option"><input type="radio" name="testq39" value="E"> Both B and C</label>
+                    </div>
+                </div>
+                <div class="button-group">
+                    <button class="btn-submit" onclick="checkMCQuestion('testq39', 'E')">Submit Answer</button>
+                </div>
+                <div class="feedback" id="feedback-testq39"></div>
+            </div>
+
+            <!-- Test Q40 -->
+            <div class="question-card">
+                <div class="question-header">
+                    <div class="question-number">40</div>
+                    <div>
+                        <div class="question-text">During S phase of interphase, the cell:</div>
+                        <span class="difficulty level1">Recall</span>
+                    </div>
+                </div>
+                <div style="margin-left: 50px;">
+                    <div class="options" id="testq40">
+                        <label class="option"><input type="radio" name="testq40" value="A"> Copies DNA</label>
+                        <label class="option"><input type="radio" name="testq40" value="B"> Divides the nucleus</label>
+                        <label class="option"><input type="radio" name="testq40" value="C"> Separates homologous chromosomes</label>
+                        <label class="option"><input type="radio" name="testq40" value="D"> Grows and develops</label>
+                    </div>
+                </div>
+                <div class="button-group">
+                    <button class="btn-submit" onclick="checkMCQuestion('testq40', 'A')">Submit Answer</button>
+                </div>
+                <div class="feedback" id="feedback-testq40"></div>
+            </div>
+
+            <!-- Test Q41 -->
+            <div class="question-card">
+                <div class="question-header">
+                    <div class="question-number">41</div>
+                    <div>
+                        <div class="question-text">During meiosis I, which pair of chromosomes separate?</div>
+                        <span class="difficulty level2">Apply</span>
+                    </div>
+                </div>
+                <div style="margin-left: 50px;">
+                    <div class="options" id="testq41">
+                        <label class="option"><input type="radio" name="testq41" value="A"> Homologous chromosomes</label>
+                        <label class="option"><input type="radio" name="testq41" value="B"> Sister chromatids</label>
+                        <label class="option"><input type="radio" name="testq41" value="C"> Alleles</label>
+                        <label class="option"><input type="radio" name="testq41" value="D"> X and Y chromosomes only</label>
+                    </div>
+                </div>
+                <div class="button-group">
+                    <button class="btn-submit" onclick="checkMCQuestion('testq41', 'A')">Submit Answer</button>
+                </div>
+                <div class="feedback" id="feedback-testq41"></div>
+            </div>
+
+            <!-- Test Q42 -->
+            <div class="question-card">
+                <div class="question-header">
+                    <div class="question-number">42</div>
+                    <div>
+                        <div class="question-text">What is the process that creates genetic variation by exchanging segments between homologous chromosomes?</div>
+                        <span class="difficulty level2">Apply</span>
+                    </div>
+                </div>
+                <div style="margin-left: 50px;">
+                    <div class="options" id="testq42">
+                        <label class="option"><input type="radio" name="testq42" value="A"> Replication</label>
+                        <label class="option"><input type="radio" name="testq42" value="B"> Mitosis</label>
+                        <label class="option"><input type="radio" name="testq42" value="C"> Fertilization</label>
+                        <label class="option"><input type="radio" name="testq42" value="D"> Crossing over</label>
+                    </div>
+                </div>
+                <div class="button-group">
+                    <button class="btn-submit" onclick="checkMCQuestion('testq42', 'D')">Submit Answer</button>
+                </div>
+                <div class="feedback" id="feedback-testq42"></div>
+            </div>
+
+            <!-- Test Q43 -->
+            <div class="question-card">
+                <div class="question-header">
+                    <div class="question-number">43</div>
+                    <div>
+                        <div class="question-text">Meiosis is important because it:</div>
+                        <span class="difficulty level2">Apply</span>
+                    </div>
+                </div>
+                <div style="margin-left: 50px;">
+                    <div class="options" id="testq43">
+                        <label class="option"><input type="radio" name="testq43" value="A"> Produces identical daughter cells</label>
+                        <label class="option"><input type="radio" name="testq43" value="B"> Separates homologous chromosomes</label>
+                        <label class="option"><input type="radio" name="testq43" value="C"> Reduces chromosome number to haploid</label>
+                        <label class="option"><input type="radio" name="testq43" value="D"> Both B and C</label>
+                    </div>
+                </div>
+                <div class="button-group">
+                    <button class="btn-submit" onclick="checkMCQuestion('testq43', 'D')">Submit Answer</button>
+                </div>
+                <div class="feedback" id="feedback-testq43"></div>
+            </div>
+
+            <!-- Test Q44 -->
+            <div class="question-card">
+                <div class="question-header">
+                    <div class="question-number">44</div>
+                    <div>
+                        <div class="question-text">Which organelle is responsible for producing ATP (energy) in a cell?</div>
+                        <span class="difficulty level1">Recall</span>
+                    </div>
+                </div>
+                <div style="margin-left: 50px;">
+                    <div class="options" id="testq44">
+                        <label class="option"><input type="radio" name="testq44" value="A"> Nucleus</label>
+                        <label class="option"><input type="radio" name="testq44" value="B"> Ribosome</label>
+                        <label class="option"><input type="radio" name="testq44" value="C"> Mitochondria</label>
+                        <label class="option"><input type="radio" name="testq44" value="D"> Golgi apparatus</label>
+                    </div>
+                </div>
+                <div class="button-group">
+                    <button class="btn-submit" onclick="checkMCQuestion('testq44', 'C')">Submit Answer</button>
+                </div>
+                <div class="feedback" id="feedback-testq44"></div>
+            </div>
+
+            <!-- Test Q45 -->
+            <div class="question-card">
+                <div class="question-header">
+                    <div class="question-number">45</div>
+                    <div>
+                        <div class="question-text">Which organelle synthesizes proteins and is essential for gene expression?</div>
+                        <span class="difficulty level1">Recall</span>
+                    </div>
+                </div>
+                <div style="margin-left: 50px;">
+                    <div class="options" id="testq45">
+                        <label class="option"><input type="radio" name="testq45" value="A"> Ribosomes</label>
+                        <label class="option"><input type="radio" name="testq45" value="B"> Mitochondria</label>
+                        <label class="option"><input type="radio" name="testq45" value="C"> Nucleus</label>
+                        <label class="option"><input type="radio" name="testq45" value="D"> Vacuole</label>
+                    </div>
+                </div>
+                <div class="button-group">
+                    <button class="btn-submit" onclick="checkMCQuestion('testq45', 'A')">Submit Answer</button>
+                </div>
+                <div class="feedback" id="feedback-testq45"></div>
+            </div>
+
+            <!-- Test Q46 -->
+            <div class="question-card">
+                <div class="question-header">
+                    <div class="question-number">46</div>
+                    <div>
+                        <div class="question-text">Photosynthesis requires chlorophyll to capture light energy and produce:</div>
+                        <span class="difficulty level1">Recall</span>
+                    </div>
+                </div>
+                <div style="margin-left: 50px;">
+                    <div class="options" id="testq46">
+                        <label class="option"><input type="radio" name="testq46" value="A"> Oxygen and proteins</label>
+                        <label class="option"><input type="radio" name="testq46" value="B"> Carbon dioxide and water</label>
+                        <label class="option"><input type="radio" name="testq46" value="C"> Glucose and oxygen</label>
+                        <label class="option"><input type="radio" name="testq46" value="D"> Chlorophyll and ATP</label>
+                    </div>
+                </div>
+                <div class="button-group">
+                    <button class="btn-submit" onclick="checkMCQuestion('testq46', 'C')">Submit Answer</button>
+                </div>
+                <div class="feedback" id="feedback-testq46"></div>
+            </div>
+        </div>
+
+        <!-- TAB 4: KEY CONCEPTS -->
+        <div class="tab-content" id="tab3">
+            <div style="background: white; padding: 2rem; border-radius: 12px; margin-bottom: 2rem;">
+                <h2 style="font-family: 'Instrument Serif', serif; color: #1B2A4A; margin-bottom: 1rem;">Heredity Reference Guide</h2>
+                <p style="color: #666; margin-bottom: 0;">Click on any concept to expand and review key definitions. Use this section as a study aid when answering questions.</p>
+            </div>
+
+            <div class="glossary-card" onclick="toggleGlossary('g1')">
+                <div class="glossary-title">Genotype vs Phenotype <span>▼</span></div>
+                <div class="glossary-content" id="g1">
+                    <strong>Genotype:</strong> The genetic makeup of an organism (the actual alleles it carries). Represented with letters (e.g., Aa, TT, pp).<br><br>
+                    <strong>Phenotype:</strong> The observable physical characteristic or trait expressed by the organism (e.g., brown eyes, tall plant, purple flowers).<br><br>
+                    <em>Example:</em> Two plants both have purple flowers (same phenotype), but one is PP and one is Pp (different genotypes).
+                </div>
+            </div>
+
+            <div class="glossary-card" onclick="toggleGlossary('g2')">
+                <div class="glossary-title">Homozygous vs Heterozygous <span>▼</span></div>
+                <div class="glossary-content" id="g2">
+                    <strong>Homozygous:</strong> Having two IDENTICAL alleles for a gene (BB, bb, TT, tt, etc.). Organisms are "pure" for that trait.<br><br>
+                    <strong>Heterozygous:</strong> Having two DIFFERENT alleles for a gene (Bb, Tt, Aa, etc.). Organisms are "hybrid" for that trait.<br><br>
+                    <em>Example:</em> TT and tt are homozygous; Tt is heterozygous.
+                </div>
+            </div>
+
+            <div class="glossary-card" onclick="toggleGlossary('g3')">
+                <div class="glossary-title">Dominant vs Recessive <span>▼</span></div>
+                <div class="glossary-content" id="g3">
+                    <strong>Dominant allele:</strong> Symbolized with a CAPITAL letter (A, T, P). Expressed in both homozygous (AA) and heterozygous (Aa) individuals.<br><br>
+                    <strong>Recessive allele:</strong> Symbolized with a lowercase letter (a, t, p). Only expressed when homozygous (aa). Hidden in heterozygous (Aa) individuals.<br><br>
+                    <em>Example:</em> Brown eyes (B) is dominant to blue eyes (b). Bb person has brown eyes; bb person has blue eyes.
+                </div>
+            </div>
+
+            <div class="glossary-card" onclick="toggleGlossary('g4')">
+                <div class="glossary-title">Monohybrid vs Dihybrid Crosses <span>▼</span></div>
+                <div class="glossary-content" id="g4">
+                    <strong>Monohybrid cross:</strong> Crossing two organisms that differ in ONE trait (e.g., Aa × Aa). Results in 3:1 phenotypic ratio.<br><br>
+                    <strong>Dihybrid cross:</strong> Crossing two organisms that differ in TWO traits (e.g., AaBb × AaBb). Results in 9:3:3:1 phenotypic ratio.<br><br>
+                    <em>Example:</em> Monohybrid: flower color only (Pp × Pp). Dihybrid: flower color AND seed texture (PpRr × PpRr).
+                </div>
+            </div>
+
+            <div class="glossary-card" onclick="toggleGlossary('g5')">
+                <div class="glossary-title">Codominance vs Incomplete Dominance <span>▼</span></div>
+                <div class="glossary-content" id="g5">
+                    <strong>Codominance:</strong> Both alleles are fully and separately expressed in the heterozygote. You see BOTH traits (like a checkerboard).<br><br>
+                    <strong>Incomplete Dominance:</strong> Neither allele is completely dominant. The heterozygote shows a BLEND of both traits (like mixing paint).<br><br>
+                    <em>Examples:</em><br>
+                    - Codominance: AB blood type shows both A and B antigens.<br>
+                    - Incomplete Dominance: Red × White flower = Pink flower.
+                </div>
+            </div>
+
+            <div class="glossary-card" onclick="toggleGlossary('g6')">
+                <div class="glossary-title">Multiple Alleles <span>▼</span></div>
+                <div class="glossary-content" id="g6">
+                    <strong>Multiple alleles:</strong> A gene with MORE THAN 2 versions (alleles) in a population.<br><br>
+                    Each individual still has only 2 alleles (one from each parent), but the population has more than 2 possible versions.<br><br>
+                    <em>Example:</em> Blood type has three alleles: I^A, I^B, and i. An individual can be I^A I^A (type A), I^A i (type A), I^B I^B (type B), I^B i (type B), I^A I^B (type AB), or ii (type O).
+                </div>
+            </div>
+
+            <div class="glossary-card" onclick="toggleGlossary('g7')">
+                <div class="glossary-title">Polygenic Inheritance <span>▼</span></div>
+                <div class="glossary-content" id="g7">
+                    <strong>Polygenic inheritance:</strong> A single trait controlled by MANY genes (2 or more). Produces a continuous range of phenotypes.<br><br>
+                    Example traits: human height, skin color, eye color. You see a bell-curve distribution rather than distinct categories.<br><br>
+                    <em>Why it matters:</em> Explains why siblings can look very different even though they share the same parents.
+                </div>
+            </div>
+
+            <div class="glossary-card" onclick="toggleGlossary('g8')">
+                <div class="glossary-title">Linked Genes <span>▼</span></div>
+                <div class="glossary-content" id="g8">
+                    <strong>Linked genes:</strong> Genes located CLOSE TOGETHER on the same chromosome. They tend to be inherited TOGETHER as a unit.<br><br>
+                    The closer the genes, the more likely they stay together (lower recombination frequency).<br><br>
+                    <em>Example:</em> Red hair and freckles are often linked—if your parent carries the red hair gene, you're more likely to inherit freckles too.
+                </div>
+            </div>
+
+            <div class="glossary-card" onclick="toggleGlossary('g9')">
+                <div class="glossary-title">Sex-linked Traits <span>▼</span></div>
+                <div class="glossary-content" id="g9">
+                    <strong>Sex-linked traits:</strong> Genes located on the X or Y chromosome. More common in X-linked traits.<br><br>
+                    <strong>For X-linked recessive traits:</strong><br>
+                    - Females need TWO recessive alleles to be affected (X^b X^b).<br>
+                    - Males need only ONE recessive allele to be affected (X^b Y).<br>
+                    - Females with one recessive allele are carriers (X^B X^b).<br><br>
+                    <em>Example:</em> Color blindness and hemophilia are X-linked recessive. Males are affected more often than females.
+                </div>
+            </div>
+
+            <div class="glossary-card" onclick="toggleGlossary('g10')">
+                <div class="glossary-title">Gene vs Chromosome Mutations <span>▼</span></div>
+                <div class="glossary-content" id="g10">
+                    <strong>Gene mutation:</strong> A change in a single gene (point mutation, insertion, deletion). Affects ONE protein.<br><br>
+                    <strong>Chromosome mutation:</strong> A large change affecting many genes. Types include:<br>
+                    - <strong>Deletion:</strong> Loss of a chromosome segment.<br>
+                    - <strong>Duplication:</strong> Repetition of a chromosome segment.<br>
+                    - <strong>Inversion:</strong> Reversal of a chromosome segment.<br>
+                    - <strong>Translocation:</strong> Transfer of a segment to another chromosome.<br>
+                    - <strong>Nondisjunction:</strong> Failure of chromosomes to separate during meiosis (e.g., XXY, trisomy 21).
+                </div>
+            </div>
+
+            <div class="glossary-card" onclick="toggleGlossary('g11')">
+                <div class="glossary-title">Pedigree Analysis <span>▼</span></div>
+                <div class="glossary-content" id="g11">
+                    <strong>Pedigree:</strong> A family tree showing inheritance of a trait across generations.<br><br>
+                    <strong>Symbols:</strong><br>
+                    - Circle = Female<br>
+                    - Square = Male<br>
+                    - Filled/shaded = Affected<br>
+                    - Empty = Unaffected<br>
+                    - Half-filled = Carrier<br><br>
+                    <strong>Use pedigrees to:</strong> Determine if a trait is dominant, recessive, autosomal, or sex-linked.
+                </div>
+            </div>
+
+            <div class="glossary-card" onclick="toggleGlossary('g12')">
+                <div class="glossary-title">Biotechnology Terms <span>▼</span></div>
+                <div class="glossary-content" id="g12">
+                    <strong>PCR (Polymerase Chain Reaction):</strong> Technique to make millions of copies of a DNA segment quickly (used in forensics, COVID tests).<br><br>
+                    <strong>DNA Fingerprinting:</strong> Analyzing unique DNA patterns to identify individuals (used in criminal investigations).<br><br>
+                    <strong>Selective breeding:</strong> Choosing organisms with desired traits to reproduce, passing those traits to offspring.<br><br>
+                    <strong>Gene therapy:</strong> Introducing a normal gene to replace a defective one to treat genetic diseases.<br><br>
+                    <strong>Pharming:</strong> Using animals (livestock, chickens) as "bioreactors" to produce medicine in their milk, eggs, or blood.
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // State management (in-memory only)
+        let scores = {
+            tab0: 0,
+            tab1: 0,
+            tab2: 0
+        };
+        let totalQuestions = {
+            tab0: 7,
+            tab1: 8,
+            tab2: 28
+        };
+        let answered = new Set();
+
+        function switchTab(tabNum) {
+            // Hide all tabs
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+            document.querySelectorAll('.tab-button').forEach(el => el.classList.remove('active'));
+
+            // Show selected tab
+            document.getElementById('tab' + tabNum).classList.add('active');
+            document.querySelectorAll('.tab-button')[tabNum].classList.add('active');
+
+            updateProgress();
+        }
+
+        function checkQuestion(qId, answers) {
+            const feedback = document.getElementById('feedback-' + qId);
+            let correct = true;
+
+            if (typeof answers.ans !== 'undefined') {
+                // Single answer
+                const selected = document.querySelector(`input[name="${qId}"]:checked`);
+                if (!selected) {
+                    alert('Please select an answer');
+                    return;
+                }
+                correct = selected.value === answers.ans;
+                showFeedback(qId, correct, answers.ans, selected.value);
+            } else {
+                // Multiple answers
+                for (const key in answers) {
+                    const selected = document.querySelector(`input[name="${qId}${key}"]:checked`);
+                    if (!selected) {
+                        alert('Please answer all parts');
+                        return;
+                    }
+                    if (selected.value !== answers[key]) {
+                        correct = false;
+                    }
+                }
+                showMultiPartFeedback(qId, correct, answers);
+            }
+
+            if (correct && !answered.has(qId)) {
+                const tabNum = qId[1];
+                scores['tab' + tabNum]++;
+                answered.add(qId);
+            }
+
+            updateProgress();
+        }
+
+        function checkMCQuestion(qId, correctAnswer) {
+            const selected = document.querySelector(`input[name="${qId}"]:checked`);
+            if (!selected) {
+                alert('Please select an answer');
+                return;
+            }
+
+            const correct = selected.value === correctAnswer;
+            const feedback = document.getElementById('feedback-' + qId);
+
+            feedback.classList.add('show');
+
+            if (correct) {
+                feedback.classList.remove('incorrect');
+                feedback.classList.add('correct');
+                feedback.innerHTML = `
+                    <div class="feedback-title">✓ Correct!</div>
+                    <div>Excellent work! You've mastered this concept.</div>
+                `;
+                if (!answered.has(qId)) {
+                    const tabNum = 2; // All test questions in tab 2
+                    scores.tab2++;
+                    answered.add(qId);
+                }
+            } else {
+                feedback.classList.remove('correct');
+                feedback.classList.add('incorrect');
+                const explanations = getMCExplanation(qId, correctAnswer, selected.value);
+                feedback.innerHTML = `
+                    <div class="feedback-title">✗ Incorrect</div>
+                    <div><strong>Your answer:</strong> ${selected.value}</div>
+                    <div><strong>Correct answer:</strong> ${correctAnswer}</div>
+                    <div style="margin-top: 0.8rem;">${explanations}</div>
+                `;
+            }
+
+            updateProgress();
+        }
+
+        function getMCExplanation(qId, correct, selected) {
+            const explanations = {
+                'testq1': 'A dominant allele is always expressed if present, whether the organism is homozygous or heterozygous.',
+                'testq2': 'The Law of Dominance explains why heterozygous organisms (Aa) show the dominant phenotype—the dominant allele masks the recessive one.',
+                'testq3': 'In a Gg × Gg cross, the Punnett square shows 1 GG : 2 Gg : 1 gg. The gg genotype appears in 1 out of 4, or 25%.',
+                'testq4': 'The Law of Segregation states that organisms inherit TWO copies of each gene and pass only ONE to offspring.',
+                'testq5': 'A test cross (heterozygous × homozygous recessive) always gives a 1:1 or 50:50 ratio.',
+                'testq6': 'If two dominant phenotype parents have a recessive offspring, BOTH must be heterozygous (Aa) to carry the recessive allele.',
+                'testq7': 'A dihybrid cross (AaBb × AaBb) produces the classic 9:3:3:1 phenotypic ratio (9 dominant-dominant : 3 dominant-recessive : 3 recessive-dominant : 1 recessive-recessive).',
+                'testq11': 'Females need two X-linked recessive alleles (X^b X^b) to be color blind. A color blind girl\'s father must be color blind (X^b Y) and her mother must carry at least one (X^b).',
+                'testq12': 'Polygenic inheritance produces a continuous range of phenotypes because multiple genes contribute to the trait. Height is a classic example.',
+                'testq13': 'Genes on the same chromosome that are close together are called linked genes—they\'re inherited together more often than not.',
+                'testq14': 'On a genetic map, distance is measured in map units. Genes only 1 map unit apart are closer than genes 5 or 6 units apart.',
+                'testq15': 'When two or more genes affect one trait, it\'s polygenic inheritance. Single genes affecting a trait is Mendelian; multiple genes = polygenic.',
+                'testq16': 'Males have only one X chromosome (XY). There\'s no second X to mask a recessive allele, so any recessive allele on the X is always expressed.',
+                'testq17': 'Homologous chromosomes are the same size, shape, and banding pattern. They contain the same genes (though possibly different alleles).',
+                'testq21': 'For a mutation to be passed to the next generation, it must occur in sex cells (gametes/meiosis) so it gets into the egg or sperm.',
+                'testq22': 'In a pedigree: circles are females, squares are males, and shaded/filled symbols mean affected.',
+                'testq23': 'If two unaffected parents have a recessive child, the recessive allele must have been hidden in both parents—they\'re both heterozygous carriers.',
+                'testq24': 'A mutation that changes a single protein comes from a single gene. A chromosome mutation affects many genes.',
+                'testq25': 'XXY results from nondisjunction during meiosis—chromosomes failed to separate properly, putting an extra X into a gamete.',
+                'testq26': 'Autosomal recessive traits affect males and females equally (because the gene is on a non-sex chromosome) and require two recessive alleles.',
+                'testq27': 'Mutagens are substances or radiation that CAUSE mutations in DNA—examples: UV light, chemicals, radiation.',
+                'testq28': 'Down syndrome (Trisomy 21) results from nondisjunction of chromosome 21 during meiosis, creating a gamete with two copies.',
+                'testq32': 'Selective breeding chooses organisms with desired traits to reproduce, passing those advantageous traits to offspring.',
+                'testq33': 'DNA fingerprinting compares the banding patterns of DNA. The suspect\'s DNA bands must match the crime scene.',
+                'testq34': 'A genetic map shows the relative positions and distances of genes on chromosomes.',
+                'testq35': 'PCR amplifies DNA—it makes millions of copies from a tiny original sample, used in forensics and diagnostics.',
+                'testq39': 'After meiosis I, cells are haploid but chromosomes are still duplicated (two sister chromatids). After meiosis II, cells are haploid with single chromatids.',
+                'testq40': 'S phase (synthesis phase) is when DNA replication occurs during interphase.',
+                'testq41': 'Meiosis I separates homologous chromosomes (the paired chromosomes inherited from each parent).',
+                'testq42': 'Crossing over exchanges genetic material between homologous chromosomes, creating genetic variation.',
+                'testq43': 'Meiosis separates homologous chromosomes AND reduces the chromosome number from diploid (2n) to haploid (n).',
+                'testq44': 'Mitochondria produce ATP through cellular respiration, powering all cellular processes.',
+                'testq45': 'Ribosomes synthesize proteins by reading mRNA and assembling amino acids in the correct order.',
+                'testq46': 'Photosynthesis uses light energy captured by chlorophyll to produce glucose (sugar) and oxygen from CO₂ and water.'
+            };
+
+            return explanations[qId] || 'Review this concept in the Key Concepts tab.';
+        }
+
+        function showFeedback(qId, correct, expectedAnswers, userAnswers) {
+            const feedback = document.getElementById('feedback-' + qId);
+            feedback.classList.add('show');
+
+            if (correct) {
+                feedback.classList.remove('incorrect');
+                feedback.classList.add('correct');
+                feedback.innerHTML = '<div class="feedback-title">✓ Correct!</div><div>Great job! You understand this concept.</div>';
+            } else {
+                feedback.classList.remove('correct');
+                feedback.classList.add('incorrect');
+                let msg = `<div class="feedback-title">✗ Incorrect</div>`;
+                msg += `<div><strong>Your answer:</strong> ${userAnswers}</div>`;
+                msg += `<div><strong>Correct answer:</strong> ${expectedAnswers}</div>`;
+
+                if (qId.startsWith('q1') && !qId.includes('c')) {
+                    msg += '<div style="margin-top: 0.8rem;">Heterozygous means the two alleles are DIFFERENT (like Ww). Homozygous means both alleles are the SAME (like tt or FF).</div>';
+                } else if (qId.startsWith('q2') && !qId.includes('c')) {
+                    msg += '<div style="margin-top: 0.8rem;">Remember: if at least one dominant allele is present, the dominant phenotype is expressed. You need TWO recessive alleles to show the recessive phenotype.</div>';
+                } else if (qId.startsWith('q3') && !qId.includes('c')) {
+                    msg += '<div style="margin-top: 0.8rem;">A dominant phenotype can be either homozygous dominant OR heterozygous. A recessive phenotype can ONLY be homozygous recessive.</div>';
+                } else if (qId === 'q4') {
+                    msg += '<div style="margin-top: 0.8rem;">In a Bb × Bb cross: 1 BB (25% brown) + 2 Bb (50% brown) + 1 bb (25% blue) = 75% brown eyes, 25% blue eyes.</div>';
+                    msg += '<div style="margin: 1rem 0;"><strong>Punnett Square:</strong></div>';
+                    msg += '<div class="punnett-square"><table class="punnett-table"><tr><td class="gamete"></td><td class="gamete">B</td><td class="gamete">b</td></tr><tr><td class="gamete">B</td><td class="offspring">BB</td><td class="offspring">Bb</td></tr><tr><td class="gamete">b</td><td class="offspring">Bb</td><td class="offspring">bb</td></tr></table></div>';
+                } else if (qId === 'q5') {
+                    msg += '<div style="margin-top: 0.8rem;">In an Ff × ff cross: 1 Ff (50% purple) + 1 ff (50% white) = 50% purple flowers.</div>';
+                    msg += '<div style="margin: 1rem 0;"><strong>Punnett Square:</strong></div>';
+                    msg += '<div class="punnett-square"><table class="punnett-table"><tr><td class="gamete"></td><td class="gamete">F</td><td class="gamete">f</td></tr><tr><td class="gamete">f</td><td class="offspring">Ff</td><td class="offspring">ff</td></tr><tr><td class="gamete">f</td><td class="offspring">Ff</td><td class="offspring">ff</td></tr></table></div>';
+                } else if (qId === 'q6') {
+                    msg += '<div style="margin-top: 0.8rem;">RRTT × Rrtt: All offspring are RR or Rr (red). The first parent is RRTT so all get R from it. No offspring can be yellow (would need rr) or have the double heterozygous combination.</div>';
+                } else if (qId === 'q7a') {
+                    msg += '<div style="margin-top: 0.8rem;">AABBCc: P(AA)=1/4, P(BB)=1/2, P(Cc)=1/2 → 1/4 × 1/2 × 1/2 = 1/16</div>';
+                } else if (qId === 'q7b') {
+                    msg += '<div style="margin-top: 0.8rem;">AaBbCc: P(Aa)=1/2, P(Bb)=1/2, P(Cc)=1/2 → 1/2 × 1/2 × 1/2 = 1/8</div>';
+                }
+
+                feedback.innerHTML = msg;
+            }
+        }
+
+        function showMultiPartFeedback(qId, correct, expectedAnswers) {
+            const feedback = document.getElementById('feedback-' + qId);
+            feedback.classList.add('show');
+
+            if (correct) {
+                feedback.classList.remove('incorrect');
+                feedback.classList.add('correct');
+                feedback.innerHTML = '<div class="feedback-title">✓ All Correct!</div><div>Excellent! You nailed all parts of this question.</div>';
+            } else {
+                feedback.classList.remove('correct');
+                feedback.classList.add('incorrect');
+                let msg = '<div class="feedback-title">✗ Incomplete or Incorrect</div>';
+                msg += '<div style="margin-top: 0.8rem;"><strong>Review your answers:</strong><ul style="margin-top: 0.5rem;">';
+
+                for (const key in expectedAnswers) {
+                    const selected = document.querySelector(`input[name="${qId}${key}"]:checked`);
+                    const userVal = selected ? selected.value : 'Not answered';
+                    const isWrong = userVal !== expectedAnswers[key];
+                    msg += `<li>${key.toUpperCase()}: You answered "${userVal}"${isWrong ? ` (should be "${expectedAnswers[key]}")` : ' ✓'}</li>`;
+                }
+                msg += '</ul></div>';
+
+                feedback.innerHTML = msg;
+            }
+        }
+
+        function toggleGlossary(id) {
+            const content = document.getElementById(id);
+            content.classList.toggle('show');
+
+            // Toggle arrow direction
+            const card = event.currentTarget;
+            const arrow = card.querySelector('span:last-child');
+            if (content.classList.contains('show')) {
+                arrow.textContent = '▲';
+            } else {
+                arrow.textContent = '▼';
+            }
+        }
+
+        function updateProgress() {
+            const total = Object.values(scores).reduce((a, b) => a + b, 0);
+            const maxTotal = Object.values(totalQuestions).reduce((a, b) => a + b, 0);
+            const percent = maxTotal > 0 ? Math.round((total / maxTotal) * 100) : 0;
+
+            document.getElementById('totalScore').textContent = `${total}/${maxTotal}`;
+            document.getElementById('percentScore').textContent = `${percent}%`;
+            document.getElementById('progressFill').style.width = `${percent}%`;
+
+            // Update section scores
+            for (const tab in scores) {
+                const tabNum = tab.replace('tab', '');
+                document.getElementById(`score${tabNum}`).textContent = `${scores[tab]}/${totalQuestions[tab]}`;
+            }
+
+            // Celebration animation on section completion
+            if (percent === 100) {
+                celebrate();
+            }
+        }
+
+        function celebrate() {
+            for (let i = 0; i < 30; i++) {
+                const confetti = document.createElement('div');
+                confetti.className = 'confetti';
+                confetti.style.left = Math.random() * 100 + '%';
+                confetti.style.background = ['#2A9D8F', '#E9C46A', '#1B2A4A'][Math.floor(Math.random() * 3)];
+                confetti.style.delay = Math.random() * 0.5 + 's';
+                document.body.appendChild(confetti);
+                setTimeout(() => confetti.remove(), 3500);
+            }
+        }
+
+        // Initialize
+        updateProgress();
+    </script>
+</body>
+</html>
